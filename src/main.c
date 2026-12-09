@@ -25,7 +25,7 @@ void button_pressed(const struct device *dev,
 }
 
 // ===== Main =====
-int main(void)
+int8_t main(void)
 {
     int ret;
 
@@ -74,4 +74,5 @@ int main(void)
     while (1) {
         k_sleep(K_FOREVER);
     }
+    return 0;
 }
