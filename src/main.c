@@ -4,11 +4,11 @@
 #include <zephyr/drivers/gpio.h>
 
 // ===== Devicetree =====
-#define LED0_NODE DT_ALIAS(led0)
-#define SW1_NODE  DT_ALIAS(sw1)
+#define LED1_NODE DT_ALIAS(led2)
+#define SW1_NODE  DT_ALIAS(sw2)
 
 // ===== GPIO specs =====
-static const struct gpio_dt_spec led0 = GPIO_DT_SPEC_GET(LED0_NODE, gpios);
+static const struct gpio_dt_spec led1 = GPIO_DT_SPEC_GET(LED1_NODE, gpios);
 static const struct gpio_dt_spec btn1 = GPIO_DT_SPEC_GET(SW1_NODE, gpios);
 
 // ===== Callback =====
@@ -21,7 +21,7 @@ void button_pressed(const struct device *dev,
 {
     printk("Button pressed!\n");
 
-    gpio_pin_toggle_dt(&led0);
+    gpio_pin_toggle_dt(&led1);
 }
 
 // ===== Main =====
@@ -30,13 +30,13 @@ int main(void)
     int ret;
 
     // --- LED ---
-    if (!gpio_is_ready_dt(&led0)) {
+    if (!gpio_is_ready_dt(&led1)) {
         printk("LED not ready\n");
         return -1;
     }
 
-    ret = gpio_pin_configure_dt(&led0,
-                                GPIO_OUTPUT_INACTIVE | led0.dt_flags);
+    ret = gpio_pin_configure_dt(&led1,
+                                GPIO_OUTPUT_INACTIVE | led1.dt_flags);
     if (ret < 0) {
         printk("LED config failed\n");
         return -1;
