@@ -3,7 +3,7 @@
 ## Overview
 A simple button demo showcasing the use of GPIO input with interrupts.
 This example purpose a GPIO interrupt handling with buttons and LEDs defined in Devicetree.
-The version of Zephyr RTOS used is the version v4.0.0.
+The version of Zephyr RTOS used is the version v4.3.
 
 ## Board used
 Original MDBT50Q board, powered by battery/solar panel. (see 6sens_prj repository/hardware part, for more information.)
